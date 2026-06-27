@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PassPort Photo Pro</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://res.cloudinary.com/dcajb02df/image/upload/v1753960691/logo_pyncju.png" type="image/png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-800" oncontextmenu="return false">
+
+  <div id="particles-js"></div>
+
+  <header class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+    <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <span class="text-xl sm:text-2xl font-bold text-blue-600 tracking-tight">Passport Photo Pro</span>
+        
+        <div class="flex items-center gap-4 sm:gap-5">
+          <button id="settingsBtn" class="text-sm sm:text-base font-medium text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-1">
+            ⚙️ Settings
+          </button>
+          
+          <button id="aboutBtn" class="text-sm sm:text-base font-medium text-slate-600 hover:text-blue-600 transition-colors">About</button>
+          
+          <a href="https://www.youtube.com/@azad246" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-red-600 transition-all transform hover:scale-110" title="Subscribe to Search Your Study">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/azadkumarazad02?igsh=N3E2Nm1tbHhoazc3" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-pink-600 transition-all transform hover:scale-110" title="Follow on Instagram">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div id="settingsModal" class="fixed inset-0 bg-slate-900/40 flex items-center justify-center p-4 z-20 hidden backdrop-blur-sm">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative">
+      <button id="closeSettingsModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-3xl transition-colors">&times;</button>
+      <h2 class="text-2xl font-bold mb-4 text-slate-800">⚙️ API Settings</h2>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Remove.bg API Key</label>
+          <input type="password" id="apiKeyInput" placeholder="Enter your API Key..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm" />
+          <p class="text-xs text-slate-500 mt-2">Get your 100% free API key from <a href="https://www.remove.bg/api" target="_blank" class="text-blue-600 hover:underline font-medium">remove.bg</a></p>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 text-xs text-blue-700">
+          <strong>Privacy Note:</strong> Your API key is safely stored only in your browser's local storage. It is never sent to our servers.
+        </div>
+        <button id="saveSettingsBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aboutModal" class="fixed inset-0 bg-slate-900/40 flex items-center justify-center p-4 z-20 hidden backdrop-blur-sm">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 sm:p-8 max-w-lg w-full relative">
+      <button id="closeAboutModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-3xl transition-colors">&times;</button>
+      <h2 class="text-2xl font-bold mb-4 text-blue-600">About Passport Photo Pro</h2>
+      
+      <div class="space-y-5 text-slate-600 text-sm sm:text-base">
+        <p>Welcome! This tool is carefully crafted by <strong class="text-slate-900 text-lg">Azad Kumar</strong> to help you generate passport-sized photos effortlessly.</p>
+        
+        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <h3 class="font-semibold text-slate-800 mb-2">How to Use:</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li><strong>Upload:</strong> Add one or multiple photos.</li>
+            <li><strong>Crop:</strong> Align the face properly.</li>
+            <li><strong>Remove BG:</strong> Set your API key in Settings, then click to remove background.</li>
+            <li><strong>Color:</strong> Pick your required background color.</li>
+            <li><strong>Generate:</strong> Download a high-quality PDF ready for print.</li>
+          </ul>
+        </div>
+
+        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+          <h3 class="font-semibold text-blue-700 mb-1 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            100% Secure & Private
+          </h3>
+          <p class="text-xs sm:text-sm text-blue-600/80 leading-relaxed">Your photos never leave your device. All editing and PDF generation happens locally in your browser to ensure maximum privacy.</p>
+        </div>
+        
+        <p class="text-center pt-2 text-slate-400 text-xs font-medium">Made with ❤️ for the community.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 border-b border-blue-100 text-blue-700 py-2.5 px-4 font-medium text-center text-sm sm:text-base relative z-0">
+    <marquee behavior="scroll" direction="left" scrollamount="5">
+      🚀 Welcome to the Beta version! Add your Remove.bg API key in the 'Settings' menu to use the Background Removal feature.
+    </marquee>
+  </div>
+
+  <div class="container mx-auto px-4 mt-8 flex justify-center">
+    <a href="https://drive.google.com/file/d/1RGfWO6oKhVXJvRULLj3rmtU7IGrI41y9/view?usp=sharing" target="_blank" class="flex items-center gap-2 bg-white hover:bg-slate-50 text-purple-600 border border-purple-200 px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-sm">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+      </svg>
+      View Sample PDF
+    </a>
+  </div>
+
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="relative bg-white/90 backdrop-blur-xl border border-slate-200 rounded-2xl shadow-xl p-6 sm:p-8 max-w-3xl mx-auto">
+
+      <h2 class="text-2xl font-bold text-center mb-2 text-slate-800">Upload Photos</h2>
+      <p class="text-slate-500 text-center text-sm mb-6">Add one or more photos. Remove background, choose color, and set copies.</p>
+
+      <div id="dropZone" class="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 rounded-xl p-8 cursor-pointer transition-all text-center group">
+        <input type="file" id="imageInput" class="hidden" accept="image/*" multiple />
+        <div class="flex flex-col items-center">
+          <svg class="w-14 h-14 text-slate-400 group-hover:text-blue-500 transition-colors mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-4-4V7a4 4 0 014-4h10a4 4 0 014 4v5a4 4 0 01-4 4h-2m-6 4h6m-3-4v4"/>
+          </svg>
+          <p class="text-lg font-semibold text-slate-700">Drag & Drop or Click to Upload</p>
+          <p class="text-sm text-slate-500 mt-1">Multiple photos supported • JPG, PNG, WEBP</p>
+        </div>
+      </div>
+
+      <div id="photoList" class="mt-6 space-y-4"></div>
+
+      <div id="addMoreWrapper" class="hidden mt-4 text-center">
+        <button id="addMoreBtn" class="text-blue-600 hover:text-blue-700 text-sm border border-blue-200 bg-blue-50 rounded-lg px-5 py-2.5 transition-all hover:bg-blue-100 shadow-sm font-medium">
+          + Add More Photos
+        </button>
+      </div>
+
+      <div class="mt-8 space-y-4 pt-6 border-t border-slate-100">
+        <div class="text-center">
+          <button id="toggleAdvanced" class="text-slate-500 hover:text-blue-600 transition-all text-sm flex items-center justify-center gap-1 mx-auto font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            Advanced Settings
+          </button>
+        </div>
+        
+        <div id="advancedOptions" class="hidden bg-slate-50 p-6 rounded-xl border border-slate-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 text-left">
+            <div class="sm:col-span-2 md:col-span-1">
+              <label class="block mb-1.5 text-sm font-medium text-slate-700">Layout Preset</label>
+              <select id="layoutPreset" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-shadow cursor-pointer">
+                <option value="a4" selected>A4 Paper (Max Photos)</option>
+                <option value="4x6_8">4x6 Inch (8 Photos - 35x45mm)</option>
+                <option value="4x6_12">4x6 Inch (12 Photos - 30x35mm)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block mb-1.5 text-sm font-medium text-slate-700">Width (mm)</label>
+              <input type="number" id="width" value="30" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow shadow-sm"/>
+            </div>
+            <div>
+              <label class="block mb-1.5 text-sm font-medium text-slate-700">Height (mm)</label>
+              <input type="number" id="height" value="40" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow shadow-sm"/>
+            </div>
+            <div>
+              <label class="block mb-1.5 text-sm font-medium text-slate-700">Spacing (mm)</label>
+              <input type="number" id="spacing" value="2" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow shadow-sm"/>
+            </div>
+            <div>
+              <label class="block mb-1.5 text-sm font-medium text-slate-700">Border (mm)</label>
+              <input type="number" id="border" value="0.2" step="0.1" min="0" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow shadow-sm" title="Set 0 to remove border"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
+          <button id="generateBtn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-10 rounded-xl transition-all transform hover:-translate-y-1 glow-shadow disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+            Generate Document
+          </button>
+          <button id="downloadBtn" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white font-bold py-3.5 px-10 rounded-xl transition-all transform hover:-translate-y-1 hidden shadow-lg shadow-purple-600/30">
+            Download PDF
+          </button>
+        </div>
+        <div id="loading" class="hidden text-blue-600 font-medium text-center animate-pulse">Processing Document... please wait</div>
+      </div>
+
+      <embed id="pdfPreview" type="application/pdf" class="w-full h-[500px] mt-8 hidden rounded-xl border border-slate-200 bg-white shadow-inner"/>
+    </div>
+  </main>
+
+  <div id="cropperModal" class="cropper-modal-overlay hidden">
+    <div class="cropper-modal-box">
+      <h3 class="text-xl font-bold mb-4 text-slate-800">Crop Photo</h3>
+      <div class="max-h-[400px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+        <img id="cropModalImage" src="" style="max-width:100%; display:block;"/>
+      </div>
+      <div class="flex gap-3 mt-5 justify-end">
+        <button id="cancelCropBtn" class="bg-white hover:bg-slate-50 text-slate-700 py-2.5 px-6 rounded-lg transition-colors font-medium border border-slate-300 shadow-sm">Cancel</button>
+        <button id="confirmCropBtn" class="bg-blue-600 hover:bg-blue-700 text-white py-2.5 px-6 rounded-lg transition-colors font-medium shadow-md">Crop & Save</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="feedbackBtn" class="fixed bottom-6 right-6 bg-white hover:bg-slate-50 text-blue-600 border border-slate-200 font-bold p-3.5 rounded-full shadow-xl transition-all transform hover:scale-110 z-10" title="Report Issue">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+    </svg>
+  </button>
+
+  <div id="feedbackModal" class="fixed inset-0 bg-slate-900/40 flex items-center justify-center p-4 z-20 hidden backdrop-blur-sm">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full relative">
+      <button id="closeModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-3xl transition-colors">&times;</button>
+      <h2 class="text-2xl font-bold mb-4 text-slate-800">Feedback / Bug Report</h2>
+      <form id="feedbackForm" class="space-y-4">
+        <input type="text" name="contact" placeholder="Your Contact (Email or Phone)" required class="w-full bg-slate-50 border border-slate-300 rounded-lg p-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"/>
+        <textarea name="message" placeholder="Describe your issue or suggestion..." required rows="4" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"></textarea>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md">Submit Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="notification" class="fixed bottom-1/2 right-5 text-white py-3 px-5 rounded-xl shadow-2xl transform translate-x-[120%] transition-transform duration-500 z-50 font-medium">
+    <p id="notification-message"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
